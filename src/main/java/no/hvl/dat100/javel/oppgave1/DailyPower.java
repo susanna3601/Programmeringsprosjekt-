@@ -4,15 +4,19 @@ public class DailyPower {
 
     // a) print power prices during a day
     public static void printPowerPrices(double[] prices) {
-
-        // TODO
-
+        DayPowerData.powerprices_day = prices;
+        for (Double p:prices) {
+            System.out.printf("%.2f NOK ", p );
+        }
     }
 
     // b) print power usage during a day
     public static void printPowerUsage(double[] usage) {
 
-        // TODO
+        DayPowerData.powerusage_day = usage;
+        for (Double u:usage) {
+            System.out.printf("%.2f KWh ", u );
+        }
 
     }
 

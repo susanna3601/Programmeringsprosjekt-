@@ -24,5 +24,16 @@ public class DayMain {
          Remember to also to check that you get the expected results
          */
 
+        DailyPower.printPowerPrices(powerprices_day);
+        System.out.println("\n");
+
+
+        System.out.println("==============");
+        System.out.println("OPPGAVE 2");
+        System.out.println("==============");
+        System.out.println();
+
+        DailyPower.printPowerUsage(powerusage_day);
     }
+
 }
