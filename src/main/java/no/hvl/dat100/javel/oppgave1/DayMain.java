@@ -25,9 +25,10 @@ public class DayMain {
          */
 
         DailyPower.printPowerPrices(powerprices_day);
-        System.out.println();
+        System.out.println("\n");
 
         DailyPower.printPowerUsage(powerusage_day);
+        
     }
 
 }
