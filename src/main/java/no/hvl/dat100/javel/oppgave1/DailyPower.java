@@ -52,20 +52,26 @@ public class DailyPower {
 
         double support = 0;
 
-        // TODO
+        if (price>THRESHOLD){
+            support = (price - THRESHOLD) * usage * PERCENTAGE;
+        }
 
         return support;
     }
 
     // f) compute power support for a single day
     public static double computePowerSupport(double[] usage, double[] prices) {
-
         double support = 0;
 
-        // TODO
+        for (int i = 0; i < usage.length; i++) {
+            if (prices[i] > THRESHOLD) {
+                support += (prices[i] - THRESHOLD) * usage[i] * PERCENTAGE;
+            }
+        }
 
         return support;
     }
+
 
     private static final double NORGESPRIS_KWH = 0.5;
 
@@ -74,7 +80,9 @@ public class DailyPower {
 
         double price = 0;
 
-        // TODO
+        for (double u:usage){
+            price += u * NORGESPRIS_KWH;
+        }
 
         return price;
     }
@@ -84,7 +92,12 @@ public class DailyPower {
 
         double temp_max = 0;
 
-        // TODO
+        for (double u:usage){
+
+            if (u>temp_max){
+                temp_max = u;
+            }
+        }
 
         return temp_max;
     }
@@ -93,7 +106,13 @@ public class DailyPower {
 
         double average = 0;
 
-        // TODO
+        for(double u:usage){
+            average += u;
+        }
+        average = average/usage.length;
+
+
+
 
         return average;
     }
