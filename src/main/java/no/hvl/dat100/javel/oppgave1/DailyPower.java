@@ -25,7 +25,9 @@ public class DailyPower {
 
         double sum = 0;
 
-        // TODO
+        for(double u:usage){
+            sum += u;
+        }
 
         return sum;
     }
@@ -35,7 +37,9 @@ public class DailyPower {
 
         double price = 0;
 
-        // TODO
+        for (int i = 0; i<usage.length; i++){
+            price += usage[i]*prices[i];
+        }
 
         return price;
     }
