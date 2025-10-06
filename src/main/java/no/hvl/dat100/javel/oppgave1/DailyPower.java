@@ -5,17 +5,16 @@ public class DailyPower {
     // a) print power prices during a day
     public static void printPowerPrices(double[] prices) {
 
-        for (Double p:prices) {
-            System.out.printf("%.2f NOK ", p );
+        for (Double p : prices) {
+            System.out.printf("%.2f NOK ", p);
         }
     }
 
     // b) print power usage during a day
     public static void printPowerUsage(double[] usage) {
 
-
-        for (Double u:usage) {
-            System.out.printf("%.2f KWh ", u );
+        for (Double u : usage) {
+            System.out.printf("%.2f KWh ", u);
         }
 
     }
@@ -25,7 +24,7 @@ public class DailyPower {
 
         double sum = 0;
 
-        for(double u:usage){
+        for (double u : usage) {
             sum += u;
         }
 
@@ -37,8 +36,8 @@ public class DailyPower {
 
         double price = 0;
 
-        for (int i = 0; i<usage.length; i++){
-            price += usage[i]*prices[i];
+        for (int i = 0; i < usage.length; i++) {
+            price += usage[i] * prices[i];
         }
 
         return price;
@@ -52,7 +51,7 @@ public class DailyPower {
 
         double support = 0;
 
-        if (price>THRESHOLD){
+        if (price > THRESHOLD) {
             support = (price - THRESHOLD) * usage * PERCENTAGE;
         }
 
@@ -80,7 +79,7 @@ public class DailyPower {
 
         double price = 0;
 
-        for (double u:usage){
+        for (double u : usage) {
             price += u * NORGESPRIS_KWH;
         }
 
@@ -92,9 +91,9 @@ public class DailyPower {
 
         double temp_max = 0;
 
-        for (double u:usage){
+        for (double u : usage) {
 
-            if (u>temp_max){
+            if (u > temp_max) {
                 temp_max = u;
             }
         }
@@ -106,12 +105,10 @@ public class DailyPower {
 
         double average = 0;
 
-        for(double u:usage){
+        for (double u : usage) {
             average += u;
         }
-        average = average/usage.length;
-
-
+        average = average / usage.length;
 
 
         return average;
