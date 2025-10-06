@@ -24,10 +24,7 @@ public class DayMain {
          Remember to also to check that you get the expected results
          */
 
-        DailyPower.printPowerPrices(powerprices_day);
-        System.out.println("\n");
 
-        DailyPower.printPowerUsage(powerusage_day);
         
     }
 
