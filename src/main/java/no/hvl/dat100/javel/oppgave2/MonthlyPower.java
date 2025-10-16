@@ -6,15 +6,29 @@ public class MonthlyPower {
 
     // a) print power usage for a month
     public static void print_PowerUsage(double[][] usage) {
+        int day = 1;
+        for (double[] rad:usage){
+            System.out.print("day " + day + ": " );
+            for(double verdi:rad){
+                System.out.printf("%.2f KWh ", verdi);
+            } System.out.println();
+            day++;
+        }
 
-        // TODO
+
 
     }
 
     // b) print power prices for a month
     public static void print_PowerPrices(double[][] prices) {
-
-        // TODO
+        int day = 1;
+        for (double[] rad:prices){
+            System.out.print("day " + day + ": ");
+            for (double verdi:rad){
+                System.out.printf("%.2f Kr ", verdi);
+            } System.out.println();
+            day++;
+        }
 
     }
 
@@ -23,7 +37,11 @@ public class MonthlyPower {
 
         double sum = 0;
 
-        // TODO
+        for (double[] rad:usage){
+            for (double verdi:rad){
+                sum += verdi;
+            }
+        }
 
         return sum;
     }
@@ -33,8 +51,11 @@ public class MonthlyPower {
 
         boolean exceeded = false;
         double usage = 0;
+        usage = computePowerUsage(powerusage);
 
-        // TODO
+        if(usage>threshold){
+            exceeded=true;
+        }
 
         return exceeded;
     }
@@ -44,7 +65,12 @@ public class MonthlyPower {
 
         double price = 0;
 
-        // TODO
+        for(int r = 0; r<usage.length; r++){
+            for(int k = 0; k<usage[r].length; k++){
+                price += usage[r][k]*prices[r][k];
+            }
+        }
+
 
         return price;
     }
@@ -53,8 +79,15 @@ public class MonthlyPower {
     public static double computePowerSupport(double[][] usage, double[][] prices) {
 
         double support = 0;
+        double THRESHOLD = 0.9375;
+        double PERCENTAGE = 0.9;
 
-        // TODO
+        for(int r = 0; r<usage.length; r++){
+            for(int k = 0; k<usage[r].length; k++){
+                support += (prices[r][k]-THRESHOLD)*usage[r][k]*PERCENTAGE;
+            }
+        }
+
 
         return support;
     }
@@ -63,8 +96,14 @@ public class MonthlyPower {
     public static double computeNorgesPrice(double[][] usage) {
 
         double price = 0;
+        double NORGESPRICE = 0.5;
 
-        // TODO
+        for(double[] r:usage){
+            for(double u:r){
+                price += u*NORGESPRICE;
+            }
+        }
+
 
         return price;
     }

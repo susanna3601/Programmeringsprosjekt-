@@ -9,7 +9,7 @@ public class Customers {
     // a) Complete constructor
     public Customers(int size) {
 
-        // TODO
+        customers = new Customer[size];
 
     }
 
@@ -18,19 +18,25 @@ public class Customers {
 
 
         int count = 0;
-
-        // TODO
-
+        for (Customer y : customers) {
+            if (y != null) {
+                count++;
+            }
+        }
         return count;
     }
 
     // c) return reference to customer with given id (if exists)
     public Customer getCustomer(int customer_id) {
 
-        boolean funnet = false;
         Customer c = null;
 
-        // TODO
+
+        for (Customer i : customers) {
+            if (i != null && i.getCustomer_id() == customer_id) {
+                c = i;
+            }
+        }
 
         return c;
     }
@@ -40,7 +46,15 @@ public class Customers {
 
         boolean inserted = false;
 
-        // TODO
+
+        for (int i = 0; i < customers.length; i++) {
+            if (customers[i] == null) {
+                customers[i] = c;
+                inserted = true;
+                break;
+            }
+        }
+
 
         return inserted;
     }
@@ -51,18 +65,31 @@ public class Customers {
         boolean deleted = false;
         Customer c = null;
 
-        // TODO
+
+        for (int i = 0; i < customers.length; i++) {
+            if (customers[i] != null && customers[i].getCustomer_id() == customer_id) {
+                c = customers[i];
+                customers[i] = null;
+                deleted = true;
+                break;
+            }
+        }
+
 
         return c;
     }
 
     // f) return reference table with all customers
     public Customer[] getCustomers() {
-
-        Customer[] customers = null;
-
-        // TODO
-
-        return customers;
+        int size = countNonNull();
+        int index = 0;
+        Customer[] reference = new Customer[size];
+        for (int i = 0; i < reference.length; i++) {
+            if (customers[i] != null) {
+                reference[index] = customers[i];
+                index++;
+            }
+        }
+        return reference;
     }
 }

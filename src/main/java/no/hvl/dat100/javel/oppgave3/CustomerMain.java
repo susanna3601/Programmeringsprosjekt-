@@ -15,7 +15,9 @@ public class CustomerMain {
         TODO
 
          Write code that creates a Customer object and teste the methods implemented in the class
-
         */
+    Customer a = new Customer("ola", "ola@123.com",1, PowerAgreementType.SPOTPRICE);
+    a.setName("Ole");
+    System.out.println(a.getName());
     }
 }

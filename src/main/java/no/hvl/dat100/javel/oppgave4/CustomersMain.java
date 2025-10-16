@@ -18,6 +18,18 @@ public class CustomersMain {
          Write code that uses and tests the methods implemented in the Customers class
 
         */
+        Customers t1 = new Customers(15);
+        System.out.println(t1.addCustomer(new Customer("Ola","ola@hotmail.com",2,PowerAgreementType.SPOTPRICE)));
+        System.out.println(t1.addCustomer(new Customer("Olga","ola@hotmail.com",1,PowerAgreementType.SPOTPRICE)));
+        System.out.println(t1.addCustomer(new Customer("Ole","ola@hotmail.com",4,PowerAgreementType.SPOTPRICE)));
+        System.out.println(t1.addCustomer(new Customer("Olaus","ola@hotmail.com",5,PowerAgreementType.SPOTPRICE)));
+        System.out.println(t1.getCustomer(1));
+        System.out.println(t1.removeCustomer(9));
+        System.out.println(t1.getCustomers());
+        System.out.println(t1.countNonNull());
+
+
+
 
     }
 }
