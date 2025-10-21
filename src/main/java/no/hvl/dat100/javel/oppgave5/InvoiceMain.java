@@ -13,12 +13,23 @@ public class InvoiceMain {
         System.out.println("==============");
         System.out.println();
 
-        /*
-        TODO
+        Invoice a = new Invoice(new Customer("Alice Smith", "alice@example.com", 1001, PowerAgreementType.POWERSUPPORT), "June", CustomerPowerUsageData.usage_month_customer1, MonthPowerData.powerprices_month);
 
-         Write code that uses the methods implemented in the Invoice-classes
+        //a
+        a.computeAmount();
+        System.out.println("\n");
 
-        */
+        //c
+        a.printInvoice();
+        System.out.println("\n");
+
+        //d
+        Invoice[] invoices = {
+                new Invoice(new Customer("Alice Smith", "alice@example.com", 1001, PowerAgreementType.POWERSUPPORT), "June", CustomerPowerUsageData.usage_month_customer1, MonthPowerData.powerprices_month),
+                new Invoice(new Customer("Bob Johnson", "Bob Johnson", 1002, PowerAgreementType.NORGESPRICE), "june", CustomerPowerUsageData.usage_month_customer2, MonthPowerData.powerprices_month),
+                new Invoice(new Customer("Diana Prince", "charlie@example.com", 1003, PowerAgreementType.SPOTPRICE), "june", CustomerPowerUsageData.usage_month_customer3, MonthPowerData.powerprices_month),
+        };
+        Invoices.processInvoices(invoices);
 
     }
 }

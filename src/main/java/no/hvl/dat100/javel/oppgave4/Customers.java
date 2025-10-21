@@ -9,7 +9,7 @@ public class Customers {
     // a) Complete constructor
     public Customers(int size) {
 
-        customers = new Customer[size];
+        this.customers = new Customer[size];
 
     }
 
@@ -31,65 +31,58 @@ public class Customers {
 
         Customer c = null;
 
-
         for (Customer i : customers) {
             if (i != null && i.getCustomer_id() == customer_id) {
                 c = i;
+                break;
             }
         }
-
         return c;
     }
 
     // d) add a customer to the reference table
     public boolean addCustomer(Customer c) {
 
-        boolean inserted = false;
-
-
         for (int i = 0; i < customers.length; i++) {
             if (customers[i] == null) {
                 customers[i] = c;
-                inserted = true;
-                break;
+                return true;
+
             }
         }
-
-
-        return inserted;
+        return false;
     }
 
     // e) remove customer with given id from reference table
     public Customer removeCustomer(int customer_id) {
 
-        boolean deleted = false;
         Customer c = null;
-
 
         for (int i = 0; i < customers.length; i++) {
             if (customers[i] != null && customers[i].getCustomer_id() == customer_id) {
                 c = customers[i];
                 customers[i] = null;
-                deleted = true;
                 break;
             }
         }
-
-
         return c;
     }
 
     // f) return reference table with all customers
     public Customer[] getCustomers() {
-        int size = countNonNull();
-        int index = 0;
-        Customer[] reference = new Customer[size];
-        for (int i = 0; i < reference.length; i++) {
-            if (customers[i] != null) {
-                reference[index] = customers[i];
-                index++;
+
+        Customer[] customers = null;
+
+        customers = new Customer[countNonNull()];
+
+        int k = 0;
+        for(int i = 0; i < this.customers.length; i++){
+            if(this.customers[i] != null){
+                customers[k] = this.customers[i];
+                k++;
             }
         }
-        return reference;
+
+        return customers;
     }
 }

@@ -4,7 +4,12 @@ public class Invoices {
 
     public static void processInvoices(Invoice[] invoices) {
 
-        // TODO
-
+        for (Invoice i : invoices) {
+            System.out.println("==============");
+            i.printInvoice();
+            i.computeAmount();
+            System.out.println("\n==============");
+            System.out.println();
+        }
     }
 }

@@ -11,13 +11,16 @@ public class CustomerMain {
         System.out.println("==============");
         System.out.println();
 
-        /*
-        TODO
+        //a,b,c,d,
+        Customer a = new Customer("ola", "ola@123.com", 1, PowerAgreementType.SPOTPRICE);
+        System.out.println(a.getName() + " " + a.getEmail() + " " + a.getCustomer_id() + " " + a.getAgreement());
+        a.setName("Ole");
+        a.setEmail("ole@124.com");
+        a.setCustomer_id(2);
+        a.setAgreement(PowerAgreementType.NORGESPRICE);
+        System.out.println(a.getName() + " " + a.getEmail() + " " + a.getCustomer_id() + " " + a.getAgreement());
 
-         Write code that creates a Customer object and teste the methods implemented in the class
-        */
-    Customer a = new Customer("ola", "ola@123.com",1, PowerAgreementType.SPOTPRICE);
-    a.setName("Ole");
-    System.out.println(a.getName());
+        //e
+        //System.out.println(a.toString());
     }
 }

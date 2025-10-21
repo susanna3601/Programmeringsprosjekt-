@@ -15,7 +15,7 @@ public class Customer {
         this.agreement = agreement;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
@@ -23,32 +23,32 @@ public class Customer {
         return email;
     }
 
-    public int getCustomer_id(){
+    public int getCustomer_id() {
         return customer_id;
     }
 
-    public PowerAgreementType getAgreement(){
+    public PowerAgreementType getAgreement() {
         return agreement;
     }
 
-    public void setName(String ny){
+    public void setName(String ny) {
         name = ny;
     }
 
-    public void setEmail(String ny){
+    public void setEmail(String ny) {
         email = ny;
     }
 
-    public void setCustomer_id(int ny){
+    public void setCustomer_id(int ny) {
         customer_id = ny;
     }
 
-    public void setAgreement(PowerAgreementType ny){
+    public void setAgreement(PowerAgreementType ny) {
         agreement = ny;
     }
-    /*
-    public String toString(){
+
+    public String toString() {
         return "customer number " + customer_id + "\nName " + name + "\nEmail " + email + "\nAgreement " + agreement;
     }
-    */
+
 }
